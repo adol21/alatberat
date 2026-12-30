@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baja Perkasa Alat Berat dan Sparepart</title>
+<meta name="claude:search" content="Website satu halaman 3D untuk toko alat berat dan sparepart contoh. Saat digulir, ekskavator 3D berputar, menggali, dan terurai menjadi komponen. Ada katalog suku cadang 3D, pilihan unit ekskavator, bulldozer, wheel loader, dan form penawaran.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d8d5cd;--ink:#1d252b;--yellow:#f4b41a;--dark:#1d252b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-weight:900;font-stretch:118%;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,76px);line-height:.98}
+h2{font-size:clamp(32px,3.8vw,58px);line-height:1.02}
+h3{font-size:24px;line-height:1.15;font-stretch:110%}
+p{max-width:44ch;font-size:18px;text-wrap:pretty}
+a,button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(18px,5vw,72px)}
+.logo{font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;text-decoration:none}
+.logo i{width:26px;height:26px;background:repeating-linear-gradient(135deg,var(--yellow) 0 6px,var(--dark) 6px 12px)}
+nav{display:flex;gap:22px;font-size:15px;font-weight:600;font-stretch:90%}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#bar{position:fixed;z-index:6;left:0;top:0;height:5px;width:100%;background:var(--yellow);transform-origin:0 0;transform:scaleX(0)}
+main{position:relative;z-index:2;pointer-events:none}
+section{min-height:150vh;display:flex;align-items:flex-start;padding:0 clamp(18px,5vw,72px)}
+.panel{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;width:min(100%,520px)}
+section.r{justify-content:flex-end}
+.panel>*{pointer-events:auto}
+.btn{display:inline-block;background:var(--yellow);color:#1d252b;border:0;padding:14px 28px;font-weight:800;font-stretch:112%;font-size:15px;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 65%,calc(100% - 12px) 100%,0 100%)}
+.specs{list-style:none;width:100%;font-size:15px;font-variant-numeric:tabular-nums;border-bottom:2px solid currentColor}
+.specs li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.specs li:first-child{border-top:2px solid currentColor}
+.specs b{font-weight:800;font-stretch:108%}.specs span{text-align:right;opacity:.85}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:transparent;border:2px solid currentColor;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#1d252b}
+.panel .hint{font-size:14px;opacity:.75}
+@media (max-width:1000px){
+ nav{display:none}
+ section,section.r{justify-content:center;min-height:170vh}
+ .panel{justify-content:flex-end;padding-bottom:18px;gap:10px;font-size:15px}
+ .panel>*{text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
+ .panel>.btn,.tabs{text-shadow:none}
+ p{font-size:15px}h1{font-size:clamp(30px,9vw,44px)}h2{font-size:clamp(26px,7.6vw,38px)}h3{font-size:20px}.specs{font-size:13px}.specs li{padding:4px 0}
+}
+</style>
+<div id="bar"></div>
+<canvas id="gl" aria-label="Model 3D alat berat yang berubah mengikuti guliran halaman" role="img"></canvas>
+<header>
+ <a class="logo" href="#beranda"><i></i>Baja Perkasa</a>
+ <nav><a href="#hidrolik">Hidrolik</a><a href="#kaki">Undercarriage</a><a href="#mesin">Mesin</a><a href="#katalog">Sparepart</a><a href="#unit">Unit</a><a href="#kontak">Penawaran</a></nav>
+</header>
+<main>
+<section id="beranda"><div class="panel">
+ <h1>Alat berat tangguh, sparepart selalu siap</h1>
+ <p>Unit dan suku cadang untuk tambang, konstruksi, dan perkebunan. Gulir ke bawah untuk membongkar mesinnya.</p>
+ <a class="btn" href="#kontak">Minta penawaran</a>
+ <p class="hint">Geser model ke kiri atau kanan untuk memutarnya.</p>
+</div></section>
+<section id="hidrolik" class="r"><div class="panel">
+ <h2>Lengan dan hidrolik</h2>
+ <p>Tenaga gali bertumpu pada silinder, pompa, dan selang. Kebocoran kecil membuat siklus kerja lambat.</p>
+ <ul class="specs"><li><b>Seal kit silinder</b><span>boom, arm, bucket</span></li><li><b>Pompa hidrolik</b><span>baru dan rekondisi</span></li><li><b>Kuku bucket</b><span>standar dan batuan</span></li></ul>
+</div></section>
+<section id="kaki"><div class="panel">
+ <h2>Undercarriage</h2>
+ <p>Bagian yang paling cepat aus karena terus bergesekan dengan tanah dan batu.</p>
+ <ul class="specs"><li><b>Track shoe dan link</b><span>lebar 500 sampai 800 mm</span></li><li><b>Track dan carrier roller</b><span>pelumasan permanen</span></li><li><b>Sprocket dan idler</b><span>baja dikeraskan</span></li></ul>
+</div></section>
+<section id="mesin" class="r"><div class="panel">
+ <h2>Jantung mesin diesel</h2>
+ <p>Kap terbuka. Filter yang diganti tepat waktu menjaga injektor dan turbo tetap awet.</p>
+ <ul class="specs"><li><b>Filter oli, solar, udara</b><span>tiap 250 sampai 500 jam</span></li><li><b>Turbocharger</b><span>cek celah poros</span></li><li><b>Injektor dan gasket</b><span>sesuai nomor seri mesin</span></li></ul>
+</div></section>
+<section id="urai"><div class="panel">
+ <h2>Setiap bagian ada gantinya</h2>
+ <p>Kirim nomor part atau foto komponen lama. Tim kami mencocokkannya dengan tipe dan nomor seri unit Anda.</p>
+</div></section>
+<section id="katalog" class="r"><div class="panel">
+ <h2>Katalog sparepart</h2>
+ <div class="tabs" id="partTabs"></div>
+ <h3 id="pName" ></h3>
+ <p id="pDesc"></p>
+ <a class="btn" href="#kontak" id="ask">Tanyakan part ini</a>
+</div></section>
+<section id="unit"><div class="panel">
+ <h2>Pilih unit Anda</h2>
+ <div class="tabs" id="unitTabs"></div>
+ <p id="uDesc"></p>
+ <ul class="specs" id="uSpec"></ul>
+</div></section>
+<section id="kontak" class="r" style="min-height:100vh"><div class="panel">
+ <h2>Minta penawaran</h2>
+ <form id="form">
+  <style>form{display:grid;gap:8px;width:min(100%,440px)}form input,form textarea{width:100%;padding:10px 12px;background:#fff;color:#1d252b;border:1px solid #8a8f91;text-shadow:none}#form .btn{background:#1d252b;color:#fff}#out{white-space:pre-wrap;background:#fff;color:#1d252b;padding:12px;text-shadow:none;user-select:all}</style>
+  <input id="nama" aria-label="Nama" placeholder="Nama dan perusahaan" required>
+  <input id="tipe" aria-label="Tipe unit" placeholder="Tipe unit dan nomor seri">
+  <textarea id="butuh" aria-label="Kebutuhan" rows="3" placeholder="Part atau unit yang dibutuhkan" required></textarea>
+  <button class="btn" type="submit">Salin pesan penawaran</button>
+  <p class="hint" id="status" aria-live="polite">Pesan disalin untuk Anda tempel di WhatsApp atau email.</p>
+  <div id="out" hidden></div>
+ </form>
+ <p class="hint">Baja Perkasa adalah nama contoh. Ganti dengan nama, alamat, dan nomor telepon usaha Anda.</p>
+</div></section>
+</main>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const PARTS=[
+ ['Filter','Filter oli dan solar','Menahan kotoran sebelum masuk ke mesin. Sebutkan tipe mesin agar ulir dan ukurannya pas.'],
+ ['Sprocket','Sprocket penggerak','Memutar rantai track. Ganti bila ujung giginya sudah runcing atau bengkok.'],
+ ['Roller','Track roller','Menopang bobot unit di atas rantai. Rembesan oli menandakan seal sudah rusak.'],
+ ['Silinder','Silinder hidrolik','Mendorong boom, arm, dan bucket. Tersedia unit utuh atau seal kit saja.'],
+ ['Turbo','Turbocharger','Menambah udara ke ruang bakar. Asap hitam dan tenaga turun perlu diperiksa.'],
+ ['Kuku','Kuku bucket','Ujung tombak penggalian. Pilih profil runcing untuk batuan, lebar untuk tanah.']];
+const UNITS=[
+ ['Excavator','Untuk galian, muat, dan pembukaan lahan.',[['Kelas operasi','20 ton'],['Kapasitas bucket','1,0 m³'],['Tenaga','110 kW']]],
+ ['Bulldozer','Untuk mendorong material dan meratakan jalan angkut.',[['Kelas operasi','18 ton'],['Lebar blade','3,4 m'],['Tenaga','135 kW']]],
+ ['Wheel loader','Untuk memuat material di stockpile dan quarry.',[['Kelas operasi','17 ton'],['Kapasitas bucket','3,0 m³'],['Tenaga','160 kW']]]];
+let part=0,unit=0;
+function tabs(el,list,pick){list.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>pick(i);$(el).append(b)})}
+const press=(el,i)=>[...$(el).children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+function pickPart(i){part=i;press('partTabs',i);$('pName').textContent=PARTS[i][1];$('pDesc').textContent=PARTS[i][2]}
+function pickUnit(i){unit=i;press('unitTabs',i);$('uDesc').textContent=UNITS[i][1];$('uSpec').innerHTML=UNITS[i][2].map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')+'<li><b>Catatan</b><span>angka contoh</span></li>'}
+tabs('partTabs',PARTS,pickPart);tabs('unitTabs',UNITS,pickUnit);pickPart(0);pickUnit(0);
+$('ask').onclick=()=>{$('butuh').value='Saya perlu: '+PARTS[part][1]};
+$('form').onsubmit=async e=>{e.preventDefault();
+ const t=`Halo Baja Perkasa, saya ${$('nama').value}.\nUnit: ${$('tipe').value||'-'}\nKebutuhan: ${$('butuh').value}\nMohon penawarannya.`;
+ $('out').textContent=t;$('out').hidden=false;
+ try{await navigator.clipboard.writeText(t);$('status').textContent='Pesan disalin. Tempel di WhatsApp atau email.'}
+ catch{$('status').textContent='Blok teks di bawah, lalu salin secara manual.'}};
+
+let THREE;
+try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');start()}
+catch(e){console.error(e);$('gl').setAttribute('aria-label','Model 3D tidak dapat dimuat di perangkat ini')}
+
+function start(){
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x4a443a,1.7));
+const sun=new THREE.DirectionalLight(0xfff2dd,2.4);sun.position.set(7,12,8);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});sun.shadow.bias=-.0005;scene.add(sun);
+const rim=new THREE.DirectionalLight(0xbcd6ff,1.1);rim.position.set(-8,5,-7);scene.add(rim);
+
+const M=(c,r=.55,m=.2)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const yel=M(0xf2ac0c,.42,.25),blk=M(0x252a2e,.7,.3),steel=M(0x6d747a,.38,.75),chrome=M(0xdfe4e8,.15,.9),red=M(0xb53a2a),
+ glass=new THREE.MeshStandardMaterial({color:0x6fa8c0,roughness:.05,metalness:.6,transparent:true,opacity:.6});
+function mesh(g,m,p,x=0,y=0,z=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p&&p.add(o);return o}
+const box=(w,h,d,m,p,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,p,x,y,z);
+function cyl(r,h,m,p,x,y,z,axis='y',seg=32){const o=mesh(new THREE.CylinderGeometry(r,r,h,seg),m,p,x,y,z);if(axis==='z')o.rotation.x=Math.PI/2;if(axis==='x')o.rotation.z=Math.PI/2;return o}
+/* profil samping (x,y) yang ditebalkan pada sumbu z */
+function slab(pts,depth,m,p,x=0,y=0,z=0){const s=new THREE.Shape(pts.map(a=>new THREE.Vector2(...a)));
+ const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2});g.translate(0,0,-depth/2);return mesh(g,m,p,x,y,z)}
+const group=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);p&&p.add(g);return g};
+
+/* rantai track yang bisa berjalan */
+const tracks=[];
+function track(p,z,len=3.4,r=.55){const g=group(p,0,r+.06,z),h=len/2,per=2*len+2*Math.PI*r,n=Math.round(per/.22),shoes=[];
+ for(let i=0;i<n;i++){const s=group(g);box(.17,.09,.62,blk,s);box(.05,.07,.62,steel,s,0,.07,0);shoes.push(s)}
+ const wheels=[];
+ [[-h,0,r-.1,14],[h,0,r-.1,0]].forEach(([x,y,rr,teeth])=>{const w=group(g,x,y,0);cyl(rr,.34,steel,w,0,0,0,'z');cyl(rr*.45,.5,yel,w,0,0,0,'z');
+  for(let k=0;k<teeth;k++){const a=k/teeth*6.283;box(.11,.11,.2,steel,w,Math.cos(a)*rr,Math.sin(a)*rr,0).rotation.z=a}
+  for(let k=0;k<6;k++){const a=k/6*6.283;cyl(.045,.54,blk,w,Math.cos(a)*rr*.65,Math.sin(a)*rr*.65,0,'z',8)}wheels.push(w)});
+ for(let i=-1;i<=1;i++){const w=group(g,i*len*.23,-r+.23,0);cyl(.18,.44,steel,w,0,0,0,'z');cyl(.07,.52,blk,w,0,0,0,'z');wheels.push(w)}
+ box(len*.78,.28,.3,yel,g,0,-.04,0);
+ function move(t){const d=((t%per)+per)%per;shoes.forEach((s,i)=>{let u=(i*per/n+d)%per,x,y,a;
+  if(u<len){x=-h+u;y=r;a=0}else if((u-=len)<Math.PI*r){const q=u/r;x=h+Math.sin(q)*r;y=Math.cos(q)*r;a=-q}
+  else if((u-=Math.PI*r)<len){x=h-u;y=-r;a=Math.PI}else{const q=(u-len)/r;x=-h-Math.sin(q)*r;y=-Math.cos(q)*r;a=Math.PI-q}
+  s.position.set(x,y,0);s.rotation.z=a});wheels.forEach(w=>w.rotation.z=-d/.4)}
+ move(0);tracks.push(move);return g}
+
+/* silinder hidrolik yang mengikuti dua titik tumpu */
+function ram(p){const g=group(p),a=cyl(.1,1,blk,g),b=cyl(.055,1,chrome,g),e1=cyl(.13,.24,steel,g,0,0,0,'z'),e2=cyl(.11,.24,steel,g,0,0,0,'z'),up=V(0,1,0);
+ return(s,e)=>{const d=e.clone().sub(s),L=d.length();d.normalize();
+  [[a,.3,.6],[b,.72,.56]].forEach(([o,at,l])=>{o.position.copy(s).addScaledVector(d,L*at);o.quaternion.setFromUnitVectors(up,d);o.scale.y=L*l});
+  e1.position.copy(s);e2.position.copy(e)}}
+
+/* ===== EXCAVATOR ===== */
+const exc=group(scene);
+const under=group(exc);const tl=track(under,1.05),tr=track(under,-1.05);
+box(1.9,.35,1.5,blk,under,0,.65,0);cyl(.85,.22,steel,under,0,.95,0);
+const upper=group(exc,0,1.08,0);
+const deck=group(upper);box(3.3,.22,2.15,blk,deck,-.45,.1,0);
+const weight=group(upper);slab([[-2.5,.2],[-1.65,.2],[-1.65,1.25],[-2.25,1.25],[-2.55,.9]],2.1,yel,weight);
+for(let i=-2;i<=2;i++)box(.04,.1,.26,blk,weight,-2.58,.55,i*.36);
+const side=group(upper);box(1.9,.72,.55,yel,side,-.25,.58,-.78);box(1.3,.6,.55,yel,side,.15,.52,.3).visible=false;
+for(let i=0;i<8;i++)box(.07,.4,.03,blk,side,-.9+i*.14,.62,-1.08);
+const engine=group(upper,-1,.22,.2);
+box(1,.55,.9,steel,engine,0,.28,0);box(.85,.2,.5,red,engine,0,.66,0);
+for(let i=0;i<4;i++){cyl(.09,.22,chrome,engine,-.3+i*.2,.85,0);cyl(.035,.3,blk,engine,-.3+i*.2,.72,.36,'x')}
+cyl(.2,.26,chrome,engine,.3,.55,.6,'z');cyl(.11,.55,yel,engine,-.3,.35,.55);const fan=group(engine,-.6,.35,0);
+for(let i=0;i<6;i++){const b=box(.04,.62,.13,blk,fan);b.rotation.x=i*Math.PI/6}
+const hood=group(upper,-1.65,1.2,.2);box(1.45,.1,1.35,yel,hood,.72,0,0);box(.5,.04,.8,blk,hood,.85,.07,0);
+const skirt=box(1.45,.55,.08,yel,upper,-.93,.5,.98);
+const cab=group(upper,.45,.2,.66);
+slab([[-.55,0],[.75,0],[.78,.75],[.55,1.55],[-.55,1.55]],.78,glass,cab);
+box(1.35,.45,.86,yel,cab,.1,.2,0);box(1.25,.1,.88,yel,cab,0,1.62,0);
+[-.55,.05,.55].forEach(x=>{box(.07,1.2,.07,blk,cab,x,1,.43);box(.07,1.2,.07,blk,cab,x,1,-.43)});
+box(.22,.4,.3,blk,cab,-.25,.6,0);cyl(.07,.55,blk,upper,-1.5,1.55,-.7);cyl(.09,.12,red,cab,-.3,1.73,0);
+
+const arm=group(upper,.95,.35,-.12);
+const boom=group(arm);slab([[-.2,-.15],[.25,-.25],[1.75,.85],[3.45,.3],[3.55,.55],[1.75,1.35],[1.4,1.3],[-.2,.2]],.36,yel,boom);
+cyl(.17,.55,blk,boom,0,0,0,'z');
+const stick=group(boom,3.4,.42,0);slab([[-.45,.12],[-.3,.3],[.15,.17],[2.25,.08],[2.25,-.1],[0,-.22]],.28,yel,stick);cyl(.16,.5,blk,stick,0,0,0,'z');
+const bucket=group(stick,2.2,0,0);
+slab([[-.1,.18],[.35,.15],[.8,-.3],[.95,-.75],[.55,-.7],[.1,-.55],[-.15,-.2]],.85,blk,bucket);
+for(let i=-2;i<=2;i++){const t=mesh(new THREE.ConeGeometry(.075,.34,4),chrome,bucket,1.02,-.88,i*.18);t.rotation.z=-2.6}
+cyl(.11,.95,steel,bucket,0,0,0,'z');
+const r1=ram(upper),r2=ram(upper),r3=ram(upper),r4=ram(upper);
+const local=(obj,x,y,z)=>upper.worldToLocal(obj.localToWorld(V(x,y,z)));
+function pose(a,b,c){boom.rotation.z=a;stick.rotation.z=b;bucket.rotation.z=c;exc.updateMatrixWorld(true);
+ r1(V(1.55,.15,.14),local(boom,1.65,.8,.26));r2(V(1.55,.15,-.38),local(boom,1.65,.8,-.26));
+ r3(local(boom,1.6,1.42,0),local(stick,-.4,.24,0));r4(local(stick,.3,.28,0),local(bucket,.05,.24,0))}
+
+/* ===== BULLDOZER ===== */
+const dozer=group(scene);track(dozer,.95,3,.55);track(dozer,-.95,3,.55);
+box(3,.5,1.35,blk,dozer,0,.95,0);box(1.5,.75,1.1,yel,dozer,.85,1.55,0);
+for(let i=0;i<6;i++)box(.04,.55,.08,blk,dozer,1.64,1.55,-.3+i*.12);
+box(1.2,1.1,1.2,glass,dozer,-.55,2,0);box(1.4,.12,1.4,yel,dozer,-.55,2.62,0);box(1.3,.45,1.3,yel,dozer,-.55,1.35,0);
+[-1.13,.03].forEach(x=>[-.6,.6].forEach(z=>box(.08,1.1,.08,blk,dozer,x,2,z)));cyl(.08,.8,blk,dozer,.5,2.3,.3);
+slab([[2.35,.1],[2.75,.1],[2.55,.45],[2.5,.9],[2.65,1.5],[2.4,1.5],[2.25,.9]],3.2,yel,dozer);box(.08,.12,3.2,chrome,dozer,2.74,.14,0);
+[-1.3,1.3].forEach(z=>box(2,.16,.14,blk,dozer,1.4,.7,z));ram(dozer)(V(1.5,1.6,0),V(2.3,.9,0));
+slab([[-2.3,.2],[-2,1.1],[-1.5,1.1],[-1.9,.5]],.15,steel,dozer);
+
+/* ===== WHEEL LOADER ===== */
+const loader=group(scene),spin=[];
+[-1.35,1.45].forEach(x=>[-1,1].forEach(z=>{const w=group(loader,x,.75,z);mesh(new THREE.TorusGeometry(.52,.23,16,32),blk,w);cyl(.36,.36,yel,w,0,0,0,'z');cyl(.12,.46,steel,w,0,0,0,'z');
+ for(let k=0;k<12;k++){const a=k/12*6.283;box(.12,.08,.42,blk,w,Math.cos(a)*.73,Math.sin(a)*.73,0).rotation.z=a}spin.push(w)}));
+box(3.4,.4,1.2,blk,loader,0,1,0);box(1.6,.85,1.5,yel,loader,-1.35,1.65,0);box(1,.55,1.4,yel,loader,1.25,1.45,0);
+box(1,1.15,1.1,glass,loader,.1,2,0);box(1.2,.12,1.3,yel,loader,.1,2.65,0);[-.4,.6].forEach(x=>[-.55,.55].forEach(z=>box(.08,1.15,.08,blk,loader,x,2,z)));
+cyl(.09,.8,blk,loader,-1.6,2.4,.35);
+[-.55,.55].forEach(z=>slab([[1.2,1.65],[1.45,1.85],[3,.8],[2.85,.6]],.14,yel,loader,0,0,z));
+slab([[2.75,.3],[3.75,.2],[3.6,.4],[3.25,.55],[3.05,1.25],[2.75,1.2]],2.5,yel,loader);box(.12,.07,2.5,chrome,loader,3.73,.22,0);
+ram(loader)(V(1.4,1.2,0),V(2.75,1,0));
+
+/* ===== SPAREPART ===== */
+const partRoot=group(scene,0,1.9,0),P=PARTS.map(()=>group(partRoot));
+/* filter */
+cyl(.75,1.9,yel,P[0]);cyl(.77,.5,blk,P[0],0,-.1,0);cyl(.8,.18,steel,P[0],0,1,0);cyl(.3,.3,chrome,P[0],0,1.15,0);
+for(let i=0;i<20;i++){const a=i/20*6.283;box(.09,.3,.09,steel,P[0],Math.cos(a)*.74,-1,Math.sin(a)*.74)}
+/* sprocket */
+{const s=new THREE.Shape(),N=18;for(let i=0;i<=N*4;i++){const a=i/(N*4)*6.283,r=(i%4<2)?1.5:1.22;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
+ for(let k=0;k<8;k++){const h=new THREE.Path(),a=k/8*6.283;h.absarc(Math.cos(a)*.72,Math.sin(a)*.72,.13,0,6.283,true);s.holes.push(h)}
+ const h=new THREE.Path();h.absarc(0,0,.36,0,6.283,true);s.holes.push(h);
+ const g=new THREE.ExtrudeGeometry(s,{depth:.34,bevelSize:.04,bevelThickness:.04});g.translate(0,0,-.17);mesh(g,steel,P[1]);
+ mesh(new THREE.TorusGeometry(.43,.09,12,32),yel,P[1],0,0,.2)}
+/* roller */
+cyl(.6,1.5,steel,P[2],0,0,0,'x');[-.75,.75].forEach(x=>{cyl(.9,.24,steel,P[2],x,0,0,'x');cyl(.45,.5,yel,P[2],x*1.35,0,0,'x');cyl(.17,.9,chrome,P[2],x*1.6,0,0,'x')});
+/* silinder */
+{const g=group(P[3]);g.rotation.z=.6;cyl(.42,1.9,yel,g,0,-.55,0);cyl(.48,.22,blk,g,0,.45,0);cyl(.22,1.7,chrome,g,0,1.2,0);
+ [-1.7,2.2].forEach(y=>mesh(new THREE.TorusGeometry(.26,.13,16,32),steel,g,0,y,0));[-.95,-.1].forEach(y=>cyl(.1,.3,steel,g,.48,y,0,'x'))}
+/* turbo */
+mesh(new THREE.TorusGeometry(.85,.42,24,48),steel,P[4],0,0,0);cyl(.55,.6,blk,P[4],0,0,0,'z');
+const blades=group(P[4],0,0,.35);for(let i=0;i<11;i++){const h=group(blades);h.rotation.z=i/11*6.283;box(.09,.55,.2,chrome,h,0,.27,0).rotation.y=.6}
+cyl(.14,.4,yel,blades,0,0,.05,'z');cyl(.36,1,steel,P[4],1.35,.85,0,'x');cyl(.5,.16,red,P[4],1.9,.85,0,'x');
+/* kuku bucket */
+slab([[-1.4,.45],[-.2,.45],[1.6,-.15],[-.2,-.45],[-1.4,-.45]],.8,steel,P[5]);box(.7,.95,.96,yel,P[5],-1.1,0,0);cyl(.13,1.1,chrome,P[5],-1.1,0,0,'z');
+
+/* lantai */
+const floor=mesh(new THREE.CircleGeometry(9,64),new THREE.ShadowMaterial({opacity:.25}),scene);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+const grid=new THREE.PolarGridHelper(7,12,5,96,0x808080,0x808080);grid.material.transparent=true;grid.material.opacity=.25;scene.add(grid);
+
+/* ===== KEADAAN PER BAGIAN ===== */
+/* az: sudut kamera, el: elevasi, d: jarak, t: titik pandang, side: posisi model di layar */
+const S=[
+ {bg:'#d8d5cd',ink:'#1d252b',az:.65,el:.26,d:19,t:[1.1,1.8,0],side:1},
+ {bg:'#1f4a5a',ink:'#f2f0ea',az:.12,el:.12,d:18,t:[1.7,2,0],side:-1,dig:1},
+ {bg:'#c9a773',ink:'#211b13',az:.25,el:.06,d:13,t:[0,.9,.6],side:1,roll:1},
+ {bg:'#252c33',ink:'#f2f0ea',az:-.35,el:.7,d:15,t:[.3,1.5,.2],side:-1.12,open:1},
+ {bg:'#e8e6e0',ink:'#1d252b',az:.75,el:.35,d:24,t:[.6,2.1,0],side:1,boom:1},
+ {bg:'#24384f',ink:'#f2f0ea',az:.35,el:.15,d:12,t:[0,1.8,0],side:-1,mode:1},
+ {bg:'#d8d5cd',ink:'#1d252b',az:.75,el:.24,d:17,t:[.3,1.4,0],side:1,mode:2},
+ {bg:'#f4b41a',ink:'#1d252b',az:2.3,el:.3,d:21,t:[.5,1.5,0],side:-1,mode:2}];
+const secs=[...document.querySelectorAll('section')];
+const col=new THREE.Color(),c2=new THREE.Color(),lerp=THREE.MathUtils.lerp;
+const cur={az:S[0].az,el:S[0].el,d:S[0].d,x:S[0].t[0],y:S[0].t[1],z:0,side:1,dig:0,open:0,boom:0,roll:0};
+let drag=0,px=null;
+$('gl').addEventListener('pointerdown',e=>{px=e.clientX});
+addEventListener('pointermove',e=>{if(px!==null){drag+=(e.clientX-px)*.008;px=e.clientX}});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>px=null));
+let W=0,H=0;
+function resize(){const w=$('gl').clientWidth,h=$('gl').clientHeight;if(w===W&&h===H)return;W=w;H=h;renderer.setSize(w,h,false);camera.aspect=w/h}
+/* posisi gulir menjadi angka pecahan antar bagian; diam saat teks sedang dibaca */
+function progress(){const y=scrollY,h=innerHeight;let i=0;while(i<secs.length-1&&y>=secs[i+1].offsetTop)i++;
+ if(i===secs.length-1)return i;const n=secs[i+1].offsetTop,f=Math.min(1,Math.max(0,(y-(n-h*.9))/(h*.9)));return i+f*f*(3-2*f)}
+const explode=[[weight,-1.5,.4,0],[side,0,.3,-1.3],[cab,.2,1.2,1.1],[hood,-.3,1.8,0],[engine,-.3,1,.6],[arm,1.3,.8,0],[skirt,0,0,1.2],[tl,0,0,1],[tr,0,0,-1]]
+ .map(([o,...d])=>({o,base:o.position.clone(),d:V(...d)}));
+const sizes={exc:1,doz:0,ld:0,part:P.map(()=>0)};
+const clock=new THREE.Clock();let time=0,dist=0;
+function frame(){
+ const dt=Math.min(clock.getDelta(),.05);if(!calm)time+=dt;resize();
+ const p=progress(),i=Math.floor(p),f=p-i,A=S[i],B=S[Math.min(i+1,S.length-1)],near=S[Math.round(p)],k=calm?1:1-Math.exp(-dt*6);
+ const go=(key,v)=>cur[key]=lerp(cur[key],v,k),mix=(key,def=0)=>lerp(A[key]??def,B[key]??def,f);
+ ['az','el','d','side','dig','open','boom','roll'].forEach(n=>go(n,mix(n)));
+ ['x','y','z'].forEach((n,j)=>go(n,lerp(A.t[j],B.t[j],f)));
+ col.set(A.bg).lerp(c2.set(B.bg),f);document.documentElement.style.setProperty('--bg','#'+col.getHexString());
+ document.documentElement.style.setProperty('--ink',near.ink);
+ $('bar').style.transform=`scaleX(${p/(S.length-1)})`;
+
+ const mode=near.mode||0;
+ const show=(o,key,on,idx)=>{const s=idx===undefined?sizes:sizes.part,n=idx===undefined?key:idx;s[n]=lerp(s[n],on?1:0,calm?1:1-Math.exp(-dt*9));o.scale.setScalar(Math.max(s[n],.001));o.visible=s[n]>.02};
+ show(exc,'exc',mode===0||(mode===2&&unit===0));show(dozer,'doz',mode===2&&unit===1);show(loader,'ld',mode===2&&unit===2);
+ P.forEach((o,j)=>{show(o,'',mode===1&&part===j,j);o.rotation.y=time*.6+drag});
+ floor.visible=grid.visible=mode!==1;
+ blades.rotation.z=time*5;fan.rotation.x=time*7;
+ [exc,dozer,loader].forEach(o=>o.rotation.y=drag);
+
+ explode.forEach(e=>e.o.position.copy(e.base).addScaledVector(e.d,cur.boom));
+ hood.rotation.z=cur.open*1.35*(1-cur.boom);skirt.visible=cur.open<.5||cur.boom>.3;
+ dist+=dt*(calm?0:cur.roll*.9);tracks.forEach(m=>m(dist));
+ if(mode===2&&!calm)spin.forEach(w=>w.rotation.z=-time*.8);
+ const w=Math.sin(time*1.4)*cur.dig;
+ pose(.18+w*.2,-1.55-w*.35,-.45-Math.sin(time*1.4+1)*.55*cur.dig);
+
+ const phone=W<=1000,fit=phone?Math.max(1,.95/camera.aspect):Math.max(1,1.6/camera.aspect);
+ const end=Math.max(0,p-(S.length-2)),d=cur.d*fit*(phone?.85+end*.45:1),az=cur.az+(mode?0:Math.sin(time*.3)*.04);
+ camera.position.set(cur.x+d*Math.sin(az)*Math.cos(cur.el),cur.y+d*Math.sin(cur.el),cur.z+d*Math.cos(az)*Math.cos(cur.el));
+ camera.lookAt(cur.x,cur.y,cur.z);
+ camera.setViewOffset(W,H,phone?0:-cur.side*W*.21,phone?H*(.22+end*.12):0,W,H);
+ renderer.render(scene,camera);
+}
+renderer.setAnimationLoop(frame);
+}
+</script>
+</body>
+</html>
